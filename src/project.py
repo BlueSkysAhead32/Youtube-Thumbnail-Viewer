@@ -119,7 +119,7 @@ def main():
     running = True
     testbuttonaccess1 = False
     testbuttonaccess2 = False
-    testbuttonaccess5 = False
+    testbuttonaccess3 = False
     showitnow1 = False
     showitnow2 = False
     showitnow3 = False
@@ -150,15 +150,15 @@ def main():
                     if click.colliderect(button[13]) and comparemode_on == True:
                         buttonclicked = True
                         thing = 13
-                        testbuttonaccess5 = False
+                        testbuttonaccess3 = False
                         print("FileCompare1 clicked")
                         pass
                     if click.colliderect(button[14]) and comparemode_on == True:
                         buttonclicked = True
                         thing = 14
-                        testbuttonaccess5 = False
+                        testbuttonaccess3 = False
                         print("FileCompare2 clicked")
-                    if click.colliderect(button[15]) and testbuttonaccess2 == False and testbuttonaccess5 == False:
+                    if click.colliderect(button[15]) and testbuttonaccess2 == False and testbuttonaccess3 == False:
                         print("ultra blocked")
                         pass
                     elif click.colliderect(button[3]):
@@ -211,9 +211,12 @@ def main():
                         testbuttonaccess1 = False
                         testbuttonaccess2 = False
                     elif click.colliderect(button[12]):
-                        print("Insert Timestamp")
-                        buttonclicked= True
-                        thing = 12
+                        if comparemode_on == True:
+                            pass
+                        else:
+                            print("Insert Timestamp")
+                            buttonclicked= True
+                            thing = 12
             if event.type == pygame.QUIT:
                 for path in os.scandir(tempstorage):
                     os.remove(path.path)
@@ -268,7 +271,7 @@ def main():
                                 if place < 13:
                                     pygame.draw.rect(screen, color2[place], newshadow, border_radius= borderR[place])
                 elif comparemode_on == True:
-                    if testbuttonaccess5 == False and place >= 5 and place < 9:
+                    if testbuttonaccess3 == False and place >= 5 and place < 9:
                         pass
                         pygame.draw.rect(screen, color[15], button[15])
                     else:
@@ -279,7 +282,7 @@ def main():
                             newshadow = shadow.move(-3, 3)
                         if place < 15:
                             if comparemode_on == True: 
-                                if place == 3 or place == 6 or place == 7 or place == 8:
+                                if place == 3 or place == 6 or place == 7 or place == 8 or place == 12:
                                     pass
                                 else:
                                     pygame.draw.rect(screen, color2[place], newshadow, border_radius= borderR[place])
@@ -293,7 +296,7 @@ def main():
                 pass
             elif comparemode_on == False and testbuttonaccess1 == True and testbuttonaccess2 == False and section >= 5 and section < 9:
                 pass
-            elif comparemode_on == True and testbuttonaccess5 == False and section >= 5 and section <9:
+            elif comparemode_on == True and testbuttonaccess3 == False and section >= 5 and section <9:
                 pass
             else:
                 if buttonclicked == True and number == thing:
@@ -303,7 +306,7 @@ def main():
                     if place >= 9 and place != 13 or place != 14:
                         newpos = tempbutton.move(-3, 3)
                     if comparemode_on == True:
-                        if section == 3 or section == 6 or section == 7 or section == 8:
+                        if section == 3 or section == 6 or section == 7 or section == 8 :
                             pass
                         else:
                             pygame.draw.rect(screen, color[number], newpos, border_radius= borderR[number])
@@ -311,7 +314,7 @@ def main():
                         pygame.draw.rect(screen, color[number], newpos, border_radius= borderR[number])
                 else:
                     if comparemode_on == True:
-                        if section == 3 or section == 6 or section == 7 or section == 8:
+                        if section == 3 or section == 6 or section == 7 or section == 8 or section == 12:
                             pass
                         elif section < 15:
                             pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
@@ -487,7 +490,7 @@ def main():
                     with (Image.open(compare1_img_path)) as thumbnailcomp1, (Image.open(compare2_img_path)) as thumbnailcomp2:
                         output = file_comparison_maker(thumbnailcomp1, thumbnailcomp2)
                         output.save(f"{newername}testVV1{ext}")
-                    testbuttonaccess5 = True
+                    testbuttonaccess3 = True
                     showitnow2 = True
 
         if thing in range(5,9):
@@ -516,7 +519,7 @@ def main():
                 central_img_path = ""
                 compare1_img_path = ""
                 compare2_img_path = ""
-                testbuttonaccess5 = False
+                testbuttonaccess3 = False
                 showitnow3 = False
                 showitnow4 = False
                 showitnow1 = False
@@ -528,7 +531,7 @@ def main():
             central_img_path = ""
             compare1_img_path = ""
             compare2_img_path = ""
-            testbuttonaccess5 = False
+            testbuttonaccess3 = False
             showitnow3 = False
             showitnow4 = False
             showitnow1 = False
@@ -539,7 +542,7 @@ def main():
             central_img_path = ""
             compare1_img_path = ""
             compare2_img_path = ""
-            testbuttonaccess5 = False
+            testbuttonaccess3 = False
             showitnow3 = False
             showitnow4 = False
             showitnow1 = False
@@ -550,6 +553,7 @@ def main():
             elif comparemode_on == True:
                 comparemode_on = False
                 pass
+
 
         if thing == 12:
             VideoTimeammountsuggested = simpledialog.askstring("Insert Video Time", "How long is the video (Must be in 00:00:00 format)")
@@ -565,6 +569,27 @@ def main():
                             fadeaway2 = 25
             if len(VideoTimeammount) > 8 or len(VideoTimeammount) < 4 or len(VideoTimeammount) == 6:
                     fadeaway2 = 25
+                    VideoTimeammount = ""
+            if len(VideoTimeammount) < 6 and len(VideoTimeammount) > 3:
+                if VideoTimeammount[-3] != ":":
+                    VideoTimeammount = ""
+                    fadeaway2 = 25
+            if len(VideoTimeammount) > 6:
+                if VideoTimeammount[-6] != ":" or VideoTimeammount[-3] != ":":
+                    VideoTimeammount = ""
+                    fadeaway2 = 25
+            for index, character in enumerate(VideoTimeammount):
+                if len(VideoTimeammount) < 6 and character == ":" and index != (len(VideoTimeammount) - 3):
+                    VideoTimeammount = ""
+                    fadeaway2 = 25
+                if len(VideoTimeammount) > 6 and character ==":" and index != (len(VideoTimeammount)-6) and index != (len(VideoTimeammount)-3):
+                    VideoTimeammount = ""
+                    fadeaway2 = 25
+
+        # 2:43
+        # 45:91
+        # 1:90:61
+        # 11:81:61
             
 
         if thing == 13 and comparemode_on == True:
