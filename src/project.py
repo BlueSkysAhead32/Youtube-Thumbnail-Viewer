@@ -106,12 +106,13 @@ def main():
     pygame.init()
     pygame.font.init()
     pygame.display.set_caption("Youtube Thumbnail Viewer")
-    textdisplay1 = pygame.font.SysFont('arial', 20)
-    textdisplay2 = pygame.font.SysFont('arial', 45)
-    textdisplay3 = pygame.font.SysFont('arial', 17)
-    textdisplay4 = pygame.font.SysFont('arial', 15)
-    textdisplay5 = pygame.font.SysFont('arial', 30)
-    textdisplay6 = pygame.font.SysFont('arial', 19)
+    textdisplays = [pygame.font.SysFont('arial', 20), pygame.font.SysFont('arial', 45), pygame.font.SysFont('arial', 17), pygame.font.SysFont('arial', 15), 
+                    pygame.font.SysFont('arial', 30), pygame.font.SysFont('arial', 19)]
+    # textdisplays[1] = pygame.font.SysFont('arial', 45)
+    # textdisplays[2] = pygame.font.SysFont('arial', 17)
+    # textdisplays[3] = pygame.font.SysFont('arial', 15)
+    # textdisplays[4] = pygame.font.SysFont('arial', 30)
+    # textdisplays[5] = pygame.font.SysFont('arial', 19)
     resolution = (800, 600)
     screen = pygame.display.set_mode(resolution)
     clock = pygame.time.Clock()
@@ -232,6 +233,14 @@ def main():
                          (170, 170, 170), (175, 175, 175), (175, 175, 175), (10, 10, 10), (10, 10, 10), (30, 30, 30), (30, 30, 30), (80, 80, 80, 255)]
         borderR = [7, 0, 0, 15, 10, 10, 10, 10, 10, 7, 7, 7, 7, 15, 15, 0]
 
+        LayoutText = ["Youtube Thumbnail Viewer"]
+
+        TextFormatNumber = []
+
+        #TextWraplength =
+
+        #TextLocation =
+
         for number in range(0, 3):  
             pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
 
@@ -317,7 +326,7 @@ def main():
                     pass
                 else:
                     display_central_filename = central_img_path.split("/")
-                    selectedfilename = textdisplay1.render(f"File selected: {display_central_filename[-1]}", True, "white", wraplength= 250)
+                    selectedfilename = textdisplays[0].render(f"File selected: {display_central_filename[-1]}", True, "white", wraplength= 250)
                     screen.blit(selectedfilename, (80, 450))
         
         if showitnow3 == True:
@@ -326,7 +335,7 @@ def main():
                     pass
                 else:
                     display_compare1_filename = compare1_img_path.split("/")
-                    selectedcomp1name = textdisplay4.render(f"File selected: {display_compare1_filename[-1]}", True, "white", wraplength= 250)
+                    selectedcomp1name = textdisplays[3].render(f"File selected: {display_compare1_filename[-1]}", True, "white", wraplength= 250)
                     screen.blit(selectedcomp1name, (60, 180))
         
         if showitnow4 == True:
@@ -335,38 +344,38 @@ def main():
                     pass
                 else:
                     display_compare2_filename = compare2_img_path.split("/")
-                    selectedcomp2name = textdisplay4.render(f"File selected: {display_compare2_filename[-1]}", True, "white", wraplength= 250)
+                    selectedcomp2name = textdisplays[3].render(f"File selected: {display_compare2_filename[-1]}", True, "white", wraplength= 250)
                     screen.blit(selectedcomp2name, (60, 370))
 
         if showitnow1 == False:
                 if comparemode_on == False:
-                    selectfiletext = textdisplay2.render("Click Here to Insert a .png File!", True, "white", wraplength= 350)
+                    selectfiletext = textdisplays[1].render("Click Here to Insert a .png File!", True, "white", wraplength= 350)
                     screen.blit(selectfiletext, (60, 250))
 
         if showitnow3 == False:
             if comparemode_on == True:
-                comparefiletext = textdisplay5.render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
+                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
                 screen.blit(comparefiletext, (60, 180))
 
         if showitnow4 == False:
             if comparemode_on == True:
-                comparefiletext = textdisplay5.render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
+                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
                 screen.blit(comparefiletext, (60, 370))
 
         if showitnow2 == True:
             position = 0
             for file in os.scandir("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\src\\TemporaryImageStorage"):
                 locations = [(450,175), (450, 275), (450, 375), (450, 475)]
-                testimagename = textdisplay3.render(f"{file.name}", True, "white", wraplength = 250)
+                testimagename = textdisplays[2].render(f"{file.name}", True, "white", wraplength = 250)
                 screen.blit(testimagename, locations[position])
                 position += 1
 
         if comparemode_on == False:
-            img_mode_displayer = textdisplay6.render("Mode: Thumbnail", True, "white", wraplength= 400)
+            img_mode_displayer = textdisplays[5].render("Mode: Thumbnail", True, "white", wraplength= 400)
             screen.blit(img_mode_displayer, (405, 80))
 
         if comparemode_on == True:
-            img_mode_displayer = textdisplay6.render("Mode: Comparison", True, "white", wraplength= 400)
+            img_mode_displayer = textdisplays[5].render("Mode: Comparison", True, "white", wraplength= 400)
             screen.blit(img_mode_displayer, (405, 80))
 
         if comparemode_on == False:
@@ -375,27 +384,27 @@ def main():
                 VideoTimedisplayammount = "5:45"
             if len(VideoTimeammount) > 8 or len(VideoTimeammount) < 3:
                 VideoTimedisplayammount = "5:45"
-            customthumbnail_displayer = textdisplay3.render(f"Thumbnail Time: {VideoTimedisplayammount}", True, "white", wraplength= 150)
+            customthumbnail_displayer = textdisplays[2].render(f"Thumbnail Time: {VideoTimedisplayammount}", True, "white", wraplength= 150)
             screen.blit(customthumbnail_displayer, (590, 70))
 
         if thing == 4 and central_img_path != "" and testbuttonaccess1 == True:
-            commandbar_displayer(screen, textdisplay1, "Loading Images...", 25)
+            commandbar_displayer(screen, textdisplays[0], "Loading Images...", 25)
 
         if thing == 9 and central_img_path != "" and os.listdir("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\src\\TemporaryImageStorage") != []:
-            commandbar_displayer(screen, textdisplay1, "Saving Images...", 25)
+            commandbar_displayer(screen, textdisplays[0], "Saving Images...", 25)
 
         if thing == 4 and compare1_img_path != "" and compare2_img_path != "":
-            commandbar_displayer(screen, textdisplay1, "Loading Comparison Image...", 25)
+            commandbar_displayer(screen, textdisplays[0], "Loading Comparison Image...", 25)
 
         if thing == 9 and compare1_img_path != "" and compare2_img_path != "" and os.listdir("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\src\\TemporaryImageStorage") != []:
-            commandbar_displayer(screen, textdisplay1, "Saving Comparison Image...", 25)
+            commandbar_displayer(screen, textdisplays[0], "Saving Comparison Image...", 25)
 
         if fadeaway > 0:
             if fadeaway < fadeaway2 or fadeaway < fadeaway3:
                 fadeaway -= 1
                 pass
             else:
-                commandbar_displayer(screen, textdisplay1, "Files Cleared!", fadeaway)
+                commandbar_displayer(screen, textdisplays[0], "Files Cleared!", fadeaway)
                 fadeaway -= 1
 
         if fadeaway2 > 0:
@@ -403,14 +412,14 @@ def main():
                 fadeaway2 = 0
                 pass
             else:
-                commandbar_displayer(screen, textdisplay4, "Incorrect Timestamp Format. Char. Removed or Time reset", fadeaway2)
+                commandbar_displayer(screen, textdisplays[3], "Incorrect Timestamp Format. Char. Removed or Time reset", fadeaway2)
                 fadeaway2 -= 1
 
         if fadeaway3 > 0:
             if fadeaway3 < fadeaway or fadeaway3 < fadeaway2:
                 fadeaway3 = 0
             else:
-                commandbar_displayer(screen, textdisplay1, "Error: One or more required files not included.", fadeaway3)
+                commandbar_displayer(screen, textdisplays[0], "Error: One or more required files not included.", fadeaway3)
                 fadeaway3 -= 1
 
         # print(fadeaway)
