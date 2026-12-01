@@ -223,7 +223,7 @@ def main():
         section = 3
         screen.fill((55, 55, 55, 255))
         button = [pygame.Rect(( 25, 150), (750, 400)), pygame.Rect((25, 20), (750, 100)), pygame.Rect((350, 150), (100, 400)), pygame.Rect((40, 165), (295, 370)), 
-                  pygame.Rect((362, 312), (75, 75)), pygame.Rect((700, 175), (50, 50)), pygame.Rect((700, 275), (50, 50)), pygame.Rect((700 , 375), (50, 50)), 
+                  pygame.Rect((364, 310), (75, 75)), pygame.Rect((700, 175), (50, 50)), pygame.Rect((700, 275), (50, 50)), pygame.Rect((700 , 375), (50, 50)), 
                   pygame.Rect((700, 475), (50, 50)), pygame.Rect((450, 560), (150, 30)), pygame.Rect((625, 560), (150, 30)), pygame.Rect((400, 70), (170, 40)), 
                   pygame.Rect((590, 70), (170, 40)), pygame.Rect((40, 165), (295, 175)), pygame.Rect((40, 355), (295, 180)), pygame.Rect((570,150), (200, 395))]
         color = [(80, 80, 80, 255), (25, 25, 25, 255), (125, 125, 125, 255), (40, 40, 40), (175, 175, 175), (200, 200, 200), (200, 200, 200), (200, 200, 200), 
@@ -412,6 +412,7 @@ def main():
             fileinput= tk.Tk()
             fileinput.withdraw()
             filepath = filedialog.askopenfilename(filetypes= [("PNG files", "*.png")])
+            fileinput.destroy()
             central_img_path = filepath
             if central_img_path != "":
                 showitnow1 = True
@@ -470,6 +471,7 @@ def main():
                 fileexport = tk.Tk()
                 fileexport.withdraw()
                 exportpath = filedialog.askdirectory(title= "wheres the file going")
+                fileexport.destroy()
                 for path in os.scandir(tempstorage):
                     if exportpath == "":
                         os.remove(path.path)
@@ -531,6 +533,7 @@ def main():
                             fadeaway2 = 25
             if len(VideoTimeammount) > 8 or len(VideoTimeammount) < 4 or len(VideoTimeammount) == 6:
                     fadeaway2 = 25
+            
 
         if thing == 13 and comparemode_on == True:
             for path in os.scandir(tempstorage):
@@ -538,6 +541,7 @@ def main():
             fileinput= tk.Tk()
             fileinput.withdraw()
             compare1path = filedialog.askopenfilename(filetypes= [("PNG files", "*.png")])
+            fileinput.destroy()
             compare1_img_path = compare1path
             if compare1_img_path != "":
                 showitnow3 = True
@@ -550,6 +554,7 @@ def main():
             fileinput= tk.Tk()
             fileinput.withdraw()
             compare2path = filedialog.askopenfilename(filetypes= [("PNG files", "*.png")])
+            fileinput.destroy()
             compare2_img_path = compare2path
             if compare2_img_path != "":
                 showitnow4 = True
