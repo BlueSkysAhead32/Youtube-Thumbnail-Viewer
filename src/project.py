@@ -390,19 +390,32 @@ def main():
         if thing == 9 and compare1_img_path != "" and compare2_img_path != "" and os.listdir("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\src\\TemporaryImageStorage") != []:
             commandbar_displayer(screen, textdisplay1, "Saving Comparison Image...", 25)
 
-        if thing == 10 or fadeaway > 0:
-            if fadeaway == 0:
-                fadeaway = 25
-            commandbar_displayer(screen, textdisplay1, "Files Cleared!", fadeaway)
-            fadeaway -= 1
+        if fadeaway > 0:
+            if fadeaway < fadeaway2 or fadeaway < fadeaway3:
+                fadeaway -= 1
+                pass
+            else:
+                commandbar_displayer(screen, textdisplay1, "Files Cleared!", fadeaway)
+                fadeaway -= 1
 
         if fadeaway2 > 0:
-            commandbar_displayer(screen, textdisplay4, "Incorrect Timestamp Format. Char. Removed or Time reset", fadeaway2)
-            fadeaway2 -= 1
+            if fadeaway2 < fadeaway or fadeaway2 < fadeaway3:
+                fadeaway2 = 0
+                pass
+            else:
+                commandbar_displayer(screen, textdisplay4, "Incorrect Timestamp Format. Char. Removed or Time reset", fadeaway2)
+                fadeaway2 -= 1
 
         if fadeaway3 > 0:
-            commandbar_displayer(screen, textdisplay1, "Error: One or more required files not included.", fadeaway3)
-            fadeaway3 -= 1
+            if fadeaway3 < fadeaway or fadeaway3 < fadeaway2:
+                fadeaway3 = 0
+            else:
+                commandbar_displayer(screen, textdisplay1, "Error: One or more required files not included.", fadeaway3)
+                fadeaway3 -= 1
+
+        # print(fadeaway)
+        # print(fadeaway2)
+        # print(fadeaway3)
 
         pygame.display.flip()
 
@@ -493,6 +506,7 @@ def main():
         if thing == 10:
             for path in os.scandir(tempstorage):
                 os.remove(path.path)
+            fadeaway = 25
             central_img_path = ""
             compare1_img_path = ""
             compare2_img_path = ""
