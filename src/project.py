@@ -107,7 +107,7 @@ def main():
     pygame.font.init()
     pygame.display.set_caption("Youtube Thumbnail Viewer")
     textdisplays = [pygame.font.SysFont('arial', 20), pygame.font.SysFont('arial', 45), pygame.font.SysFont('arial', 17), pygame.font.SysFont('arial', 15), 
-                    pygame.font.SysFont('arial', 30), pygame.font.SysFont('arial', 19)]
+                    pygame.font.SysFont('arial', 30), pygame.font.SysFont('arial', 19), pygame.font.SysFont('arial', 25)]
     # textdisplays[1] = pygame.font.SysFont('arial', 45)
     # textdisplays[2] = pygame.font.SysFont('arial', 17)
     # textdisplays[3] = pygame.font.SysFont('arial', 15)
@@ -233,14 +233,13 @@ def main():
                          (170, 170, 170), (175, 175, 175), (175, 175, 175), (10, 10, 10), (10, 10, 10), (30, 30, 30), (30, 30, 30), (80, 80, 80, 255)]
         borderR = [7, 0, 0, 15, 10, 10, 10, 10, 10, 7, 7, 7, 7, 15, 15, 0]
 
-        LayoutText = ["Youtube Thumbnail Viewer"]
-
-        TextFormatNumber = []
-
-        #TextWraplength =
-
-        #TextLocation =
-
+        LayoutText = ["The Unofficial Youtube Thumbnail Viewer!", "The Unofficial Youtube Thumbnail Viewer!", "By: Andrew Langan", "—Convert→", "Save Image(s)", 
+                      "Clear Image(s)"]
+        TextFormatNumber = [4, 4, 6, 2, 0, 0]
+        TextColor = [(0,0,0), (150, 150, 150), (150, 150, 150), (50, 50, 50), (30, 30, 30), (30, 30, 30)]
+        TextWraplength = [700, 700, 400, 500, 500, 800]
+        TextLocation = [(32, 27), (35, 25),(35, 77), (353, 280), (460, 563), (636, 563)]
+        
         for number in range(0, 3):  
             pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
 
@@ -320,6 +319,10 @@ def main():
                         pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
             section += 1
 
+        for number in range(0,6):
+            renderedtext = textdisplays[TextFormatNumber[number]].render(LayoutText[number], True, TextColor[number], wraplength= TextWraplength[number])
+            screen.blit(renderedtext, TextLocation[number])
+
         if showitnow1 == True:
             if comparemode_on == False:
                 if central_img_path == "":
@@ -349,17 +352,17 @@ def main():
 
         if showitnow1 == False:
                 if comparemode_on == False:
-                    selectfiletext = textdisplays[1].render("Click Here to Insert a .png File!", True, "white", wraplength= 350)
+                    selectfiletext = textdisplays[1].render("Click Here to Insert a .png File!", True, (130, 130, 130), wraplength= 350)
                     screen.blit(selectfiletext, (60, 250))
 
         if showitnow3 == False:
             if comparemode_on == True:
-                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
+                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, (130, 130, 130), wraplength= 250)
                 screen.blit(comparefiletext, (60, 180))
 
         if showitnow4 == False:
             if comparemode_on == True:
-                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, "white", wraplength= 250)
+                comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, (130, 130, 130), wraplength= 250)
                 screen.blit(comparefiletext, (60, 370))
 
         if showitnow2 == True:
@@ -425,6 +428,12 @@ def main():
         # print(fadeaway)
         # print(fadeaway2)
         # print(fadeaway3)
+
+
+        # randomimage = pygame.image.load("C:\\USB Save\\PDFAThumbnailTestSubject2.png")
+        # newerrandomimage = pygame.transform.scale(randomimage, (100, 100))
+
+        # screen.blit(newerrandomimage, (0,0))
 
         pygame.display.flip()
 
@@ -610,6 +619,26 @@ def main():
         #pygame.draw.rect(screen, (20, 20, 20), timebutton, border_radius= 7)
         #pygame.draw.rect(screen, (40, 40, 40), comparebutton1, border_radius = 7)
         #pygame.draw.rect(screen, (40, 40, 40), comparebutton2, border_radius = 7)
+        
+        #   Text display numbers
+        
+        # titleoutline = textdisplays[4].render("The Unofficial Youtube Thumbnail Viewer!", True, "black", wraplength= 700)
+        # screen.blit(titleoutline, (32, 27))
+
+        # title = textdisplays[4].render("The Unofficial Youtube Thumbnail Viewer!", True, (150, 150, 150), wraplength= 700)
+        # screen.blit(title, (35, 25))
+
+        # Name = textdisplays[6].render("By: Andrew Langan", True, (150, 150, 150), wraplength= 400)
+        # screen.blit(Name, (35, 77))
+
+        # converttext = textdisplays[2].render("—Convert→", True, (50, 50, 50), wraplength= 500)
+        # screen.blit(converttext, (353, 280))
+
+        # savetext = textdisplays[0].render("Save Image(s)", True, (30, 30, 30), wraplength= 500)
+        # screen.blit(savetext, (460, 563))
+
+        # cleartext = textdisplays[0].render("Clear Image(s)", True, (30, 30, 30), wraplength = 800)
+        # screen.blit(cleartext, (636, 563))
         dt = clock.tick(12)
 
 if __name__ == "__main__":
