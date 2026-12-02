@@ -242,6 +242,12 @@ def main():
         TextColor = [(0,0,0), (150, 150, 150), (150, 150, 150), (50, 50, 50), (30, 30, 30), (30, 30, 30)]
         TextWraplength = [700, 700, 400, 500, 500, 800]
         TextLocation = [(32, 27), (35, 25),(35, 77), (353, 280), (460, 563), (636, 563)]
+
+        Assetpaths = ["C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PDFA Arrow Asset.png", 
+                      "C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PFDA Image Asset.png"]
+        AssetScale = [(75, 75), (50, 50)]
+        AssetPos = [(364, 310), (700, 175), (700, 275), (700 , 375), (700, 475)]
+        AssetClickedPos = [(361, 313), (697, 178), (697, 278), (697 , 378), (697, 478)]
         
         for number in range(0, 3):  
             pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
@@ -325,6 +331,38 @@ def main():
         for number in range(0,6):
             renderedtext = textdisplays[TextFormatNumber[number]].render(LayoutText[number], True, TextColor[number], wraplength= TextWraplength[number])
             screen.blit(renderedtext, TextLocation[number])
+
+        buttonbuffer= 4
+        for number in range(0, 5):
+            if testbuttonaccess2 == True or number == 0 and comparemode_on == False:
+                try:
+                    asset = pygame.image.load(Assetpaths[number])
+                except IndexError as err:
+                    if number == 5:
+                        return
+                    else:
+                        asset = pygame.image.load(Assetpaths[-1])
+                        newasset = pygame.transform.scale(asset, AssetScale[-1])
+                if number > 1:
+                    pass
+                else:
+                    newasset = pygame.transform.scale(asset, AssetScale[number])
+                if buttonbuffer == thing:
+                    screen.blit(newasset, AssetClickedPos[number])
+                else:
+                    screen.blit(newasset, AssetPos[number])
+            if comparemode_on == True and number < 2:
+                asset = pygame.image.load(Assetpaths[number])
+                newasset = pygame.transform.scale(asset, AssetScale[number])
+                if number == 1 and testbuttonaccess3 == False:
+                    pass
+                else:
+                    if buttonbuffer == thing:
+                        screen.blit(newasset, AssetClickedPos[number])
+                    else:
+                        screen.blit(newasset, AssetPos[number])
+            buttonbuffer += 1
+
 
         if showitnow1 == True:
             if comparemode_on == False:
@@ -432,11 +470,14 @@ def main():
         # print(fadeaway2)
         # print(fadeaway3)
 
+        # randomimage = pygame.image.load("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PDFA Arrow Asset.png")
+        # newerrandomimage = pygame.transform.scale(randomimage, (75, 75))
+        # screen.blit(newerrandomimage, (364, 310))
 
-        # randomimage = pygame.image.load("C:\\USB Save\\PDFAThumbnailTestSubject2.png")
-        # newerrandomimage = pygame.transform.scale(randomimage, (100, 100))
 
-        # screen.blit(newerrandomimage, (0,0))
+        # photoasset = pygame.image.load("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PFDA Image Asset.png")
+        # betterphotoasset = pygame.transform.scale(photoasset, (50, 50))
+        # screen.blit(betterphotoasset, (700, 175))
 
         pygame.display.flip()
 
@@ -585,12 +626,6 @@ def main():
                 if len(VideoTimeammount) > 6 and character ==":" and index != (len(VideoTimeammount)-6) and index != (len(VideoTimeammount)-3):
                     VideoTimeammount = ""
                     fadeaway2 = 25
-
-        # 2:43
-        # 45:91
-        # 1:90:61
-        # 11:81:61
-            
 
         if thing == 13 and comparemode_on == True:
             for path in os.scandir(tempstorage):
