@@ -236,12 +236,12 @@ def main():
                          (170, 170, 170), (175, 175, 175), (175, 175, 175), (10, 10, 10), (10, 10, 10), (30, 30, 30), (30, 30, 30), (80, 80, 80, 255)]
         borderR = [7, 0, 0, 15, 10, 10, 10, 10, 10, 7, 7, 7, 7, 15, 15, 0]
 
-        LayoutText = ["The Unofficial Youtube Thumbnail Viewer!", "The Unofficial Youtube Thumbnail Viewer!", "By: Andrew Langan", "—Convert→", "Save Image(s)", 
+        LayoutText = ["The Unofficial Youtube Thumbnail Viewer!", "The Unofficial Youtube Thumbnail Viewer!", "By: Andrew Langan", "Convert", "Save Image(s)", 
                       "Clear Image(s)"]
-        TextFormatNumber = [4, 4, 6, 2, 0, 0]
+        TextFormatNumber = [4, 4, 6, 5, 0, 0]
         TextColor = [(0,0,0), (150, 150, 150), (150, 150, 150), (50, 50, 50), (30, 30, 30), (30, 30, 30)]
         TextWraplength = [700, 700, 400, 500, 500, 800]
-        TextLocation = [(32, 27), (35, 25),(35, 77), (353, 280), (460, 563), (636, 563)]
+        TextLocation = [(32, 27), (35, 25),(35, 77), (363, 280), (460, 563), (636, 563)]
 
         Assetpaths = ["C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PDFA Arrow Asset.png", 
                       "C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PFDA Image Asset.png"]
@@ -249,8 +249,9 @@ def main():
         AssetPos = [(364, 310), (700, 175), (700, 275), (700 , 375), (700, 475)]
         AssetClickedPos = [(361, 313), (697, 178), (697, 278), (697 , 378), (697, 478)]
         
-        for number in range(0, 3):  
+        for number in range(0, 3):
             pygame.draw.rect(screen, color[number], button[number], border_radius= borderR[number])
+
 
         for object in button:
             if place >= 3:
@@ -330,7 +331,12 @@ def main():
 
         for number in range(0,6):
             renderedtext = textdisplays[TextFormatNumber[number]].render(LayoutText[number], True, TextColor[number], wraplength= TextWraplength[number])
-            screen.blit(renderedtext, TextLocation[number])
+            if thing == 9 and number == 4:
+                screen.blit(renderedtext, (457, 566))
+            elif thing == 10 and number == 5:
+                screen.blit(renderedtext, (633, 566))
+            else:
+                screen.blit(renderedtext, TextLocation[number])
 
         buttonbuffer= 4
         for number in range(0, 5):
@@ -371,7 +377,10 @@ def main():
                 else:
                     display_central_filename = central_img_path.split("/")
                     selectedfilename = textdisplays[0].render(f"File selected: {display_central_filename[-1]}", True, "white", wraplength= 250)
-                    screen.blit(selectedfilename, (80, 450))
+                    if thing == 3:
+                        screen.blit(selectedfilename, (77, 453))
+                    else:
+                        screen.blit(selectedfilename, (80, 450))
         
         if showitnow3 == True:
             if comparemode_on == True:
@@ -380,7 +389,10 @@ def main():
                 else:
                     display_compare1_filename = compare1_img_path.split("/")
                     selectedcomp1name = textdisplays[3].render(f"File selected: {display_compare1_filename[-1]}", True, "white", wraplength= 250)
-                    screen.blit(selectedcomp1name, (60, 180))
+                    if thing == 13:
+                        screen.blit(selectedcomp1name, (57, 183))
+                    else:
+                        screen.blit(selectedcomp1name, (60, 180))
         
         if showitnow4 == True:
             if comparemode_on == True:
@@ -389,22 +401,34 @@ def main():
                 else:
                     display_compare2_filename = compare2_img_path.split("/")
                     selectedcomp2name = textdisplays[3].render(f"File selected: {display_compare2_filename[-1]}", True, "white", wraplength= 250)
-                    screen.blit(selectedcomp2name, (60, 370))
+                    if thing == 14:
+                        screen.blit(selectedcomp2name, (57, 373))
+                    else:
+                        screen.blit(selectedcomp2name, (60, 370))
 
         if showitnow1 == False:
                 if comparemode_on == False:
                     selectfiletext = textdisplays[1].render("Click Here to Insert a .png File!", True, (130, 130, 130), wraplength= 350)
-                    screen.blit(selectfiletext, (60, 250))
+                    if thing == 3:
+                        screen.blit(selectfiletext, (57, 253))
+                    else:
+                        screen.blit(selectfiletext, (60, 250))
 
         if showitnow3 == False:
             if comparemode_on == True:
                 comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, (130, 130, 130), wraplength= 250)
-                screen.blit(comparefiletext, (60, 180))
+                if thing == 13:
+                    screen.blit(comparefiletext, (57, 183))
+                else:
+                    screen.blit(comparefiletext, (60, 180))
 
         if showitnow4 == False:
             if comparemode_on == True:
                 comparefiletext = textdisplays[4].render("Click Here to Insert a Thumbnail or Test File!", True, (130, 130, 130), wraplength= 250)
-                screen.blit(comparefiletext, (60, 370))
+                if thing == 14:
+                    screen.blit(comparefiletext, (57, 373))
+                else:
+                    screen.blit(comparefiletext, (60, 370))
 
         if showitnow2 == True:
             position = 0
@@ -416,11 +440,17 @@ def main():
 
         if comparemode_on == False:
             img_mode_displayer = textdisplays[5].render("Mode: Thumbnail", True, "white", wraplength= 400)
-            screen.blit(img_mode_displayer, (405, 80))
+            if thing == 11:
+                screen.blit(img_mode_displayer, (402, 83))
+            else:
+                screen.blit(img_mode_displayer, (405, 80))
 
         if comparemode_on == True:
             img_mode_displayer = textdisplays[5].render("Mode: Comparison", True, "white", wraplength= 400)
-            screen.blit(img_mode_displayer, (405, 80))
+            if thing == 11:
+                screen.blit(img_mode_displayer, (402, 83))
+            else:
+                screen.blit(img_mode_displayer, (405, 80))
 
         if comparemode_on == False:
             VideoTimedisplayammount = VideoTimeammount
@@ -429,7 +459,10 @@ def main():
             if len(VideoTimeammount) > 8 or len(VideoTimeammount) < 3:
                 VideoTimedisplayammount = "5:45"
             customthumbnail_displayer = textdisplays[2].render(f"Thumbnail Time: {VideoTimedisplayammount}", True, "white", wraplength= 150)
-            screen.blit(customthumbnail_displayer, (590, 70))
+            if thing == 12:
+                screen.blit(customthumbnail_displayer, (594, 73))
+            else:
+                screen.blit(customthumbnail_displayer, (597, 70))
 
         if thing == 4 and central_img_path != "" and testbuttonaccess1 == True:
             commandbar_displayer(screen, textdisplays[0], "Loading Images...", 25)
