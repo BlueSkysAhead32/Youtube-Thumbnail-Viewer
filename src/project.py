@@ -7,6 +7,7 @@ from tkinter import filedialog, simpledialog
 import sys
 import glob
 
+
 def sidebar_test_maker(template, thumbnail, Videotimestamp):
     white_bg = Image.new("RGBA",(5996, 3223), color = "white")
     blender = Image.new("RGBA",(5996, 3223), color = (0,0,0,0))
@@ -106,6 +107,8 @@ def main():
     pygame.init()
     pygame.font.init()
     pygame.display.set_caption("Youtube Thumbnail Viewer")
+    windowicon = pygame.image.load("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\Assets\\PFDA Youtube Thumbnail Viewer Window Icon.png")
+    pygame.display.set_icon(windowicon)
     textdisplays = [pygame.font.SysFont('arial', 20), pygame.font.SysFont('arial', 45), pygame.font.SysFont('arial', 17), pygame.font.SysFont('arial', 15), 
                     pygame.font.SysFont('arial', 30), pygame.font.SysFont('arial', 19), pygame.font.SysFont('arial', 25)]
     # textdisplays[1] = pygame.font.SysFont('arial', 45)
@@ -530,6 +533,7 @@ def main():
         if thing == 4:
             if comparemode_on == False:
                 if central_img_path == "":
+                    fadeaway3 = 25
                     pass
                 else:
                     ref = 0
