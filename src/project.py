@@ -163,6 +163,9 @@ def main():
                     elif click.colliderect(button[4]):
                         buttonclicked= True
                         buttonnumber = 4
+                        fadeaway1 = 0
+                        fadeaway2 = 0
+                        fadeaway3 = 0
                     elif click.colliderect(button[5]):
                         buttonclicked= True
                         buttonnumber = 5
@@ -446,7 +449,7 @@ def main():
             else:
                 screen.blit(customthumbnail_displayer, (597, 70))
         #Commandbar displayer various messages
-        if buttonnumber == 4 and central_img_path != "" and testbuttonaccess1 == True:
+        if buttonnumber == 4 and central_img_path != "":
             commandbar_displayer(screen, textdisplays[0], "Loading Images...", 25)
 
         if buttonnumber == 9 and central_img_path != "" and os.listdir("C:\\Users\\drewm\\OneDrive\\Desktop\\PFDAAssignments\\Youtube-Thumbnail-Viewer\\src\\TemporaryImageStorage") != []:
