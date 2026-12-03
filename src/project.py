@@ -491,7 +491,7 @@ def main():
                 os.remove(path.path)
             fileinput= tk.Tk()
             fileinput.withdraw()
-            filepath = filedialog.askopenfilename(filetypes= [("PNG files", "*.png")])
+            filepath = filedialog.askopenfilename(filetypes= [("PNG files", "*.png")], title= "Select File(s)")
             fileinput.destroy()
             central_img_path = filepath
             if central_img_path != "":
@@ -551,7 +551,7 @@ def main():
             else:
                 fileexport = tk.Tk()
                 fileexport.withdraw()
-                exportpath = filedialog.askdirectory(title= "wheres the file going")
+                exportpath = filedialog.askdirectory(title= "Wheres the File Going")
                 fileexport.destroy()
                 for path in os.scandir(tempstorage):
                     if exportpath == "":
