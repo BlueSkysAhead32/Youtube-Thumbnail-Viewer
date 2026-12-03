@@ -147,61 +147,48 @@ def main():
                         buttonclicked = True
                         buttonnumber = 13
                         testbuttonaccess3 = False
-                        print("FileCompare1 clicked")
                         pass
                     if click.colliderect(button[14]) and comparemode_on == True:
                         buttonclicked = True
                         buttonnumber = 14
                         testbuttonaccess3 = False
-                        print("FileCompare2 clicked")
                     if click.colliderect(button[15]) and testbuttonaccess2 == False and testbuttonaccess3 == False:
-                        print("ultra blocked")
                         pass
                     elif click.colliderect(button[3]):
                         if comparemode_on == False:
                             buttonclicked= True
                             buttonnumber = 3
                             testbuttonaccess2 = False
-                            print("file select")
                             testbuttonaccess1 = True
                     elif click.colliderect(button[4]):
-                        print("convert files")
-                        print(central_img_path)
                         buttonclicked= True
                         buttonnumber = 4
                     elif click.colliderect(button[5]):
-                        print("show image 1")
                         buttonclicked= True
                         buttonnumber = 5
                     elif click.colliderect(button[6]):
                         if comparemode_on == False:
-                            print("show image 2")
                             buttonclicked= True
                             buttonnumber = 6
                     elif click.colliderect(button[7]):
                         if comparemode_on == False:
-                            print("show image 3")
                             buttonclicked= True
                             buttonnumber = 7
                     elif click.colliderect(button[8]):
                         if comparemode_on == False:
-                            print("show image 4")
                             buttonclicked= True
                             buttonnumber = 8
                     elif click.colliderect(button[9]):
-                        print("save files")
                         buttonclicked= True
                         buttonnumber = 9
                         testbuttonaccess1 = False
                         testbuttonaccess2 = False
                     elif click.colliderect(button[10]):
-                        print("clear all files")
                         buttonclicked= True
                         buttonnumber = 10
                         testbuttonaccess1 = False
                         testbuttonaccess2 = False
                     elif click.colliderect(button[11]):
-                        print("Switch to compare mode")
                         buttonclicked= True
                         buttonnumber = 11
                         testbuttonaccess1 = False
@@ -210,7 +197,6 @@ def main():
                         if comparemode_on == True:
                             pass
                         else:
-                            print("Insert Timestamp")
                             buttonclicked= True
                             buttonnumber = 12
             if event.type == pygame.QUIT:
