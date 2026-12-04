@@ -6,10 +6,10 @@ There are two modes for how the images are formatted:
 
 Thumbnail Mode:
 After importing your desired file into the left box and then hitting the middle convert button, 4 thumbnail images are created.
--Youtube sidebar dark mode (YTV-V1)
--Youtube sidebar light mode (YTV-V2)
--Youtube main page dark mode (YTV-V3)
--Youtube main page light mode (YTV-V4)
+- Youtube sidebar dark mode (YTV-V1)
+- Youtube sidebar light mode (YTV-V2)
+- Youtube main page dark mode (YTV-V3)
+- Youtube main page light mode (YTV-V4)
 
 Clicking on Image viewing button to the left of the file's name temporarily opens the file to be viewed.
 
@@ -17,7 +17,7 @@ The purpose of the mode is to see what the thumbnail looks like to the average v
 
 Comparison mode:
 After importing a file into each of the two boxes now on the left and again hitting the convert button, one comparison image is created.
--Both Files are next to one another, the top box one to the left and the bottom box to the right
+- Both Files are next to one another, the top box one to the left and the bottom box to the right
 
 Again, clicking the one image button to the left lets you view the image.
 
@@ -32,27 +32,27 @@ Custom Timestamps do not work in comparison mode, because why would you want tha
 ## Saving or Clearing:
 At the bottom, once all Image files have been generated, you have two options of what to do with the file:
 Save:
--Lets you select an export folder where the Image files will go
+- Lets you select an export folder where the Image files will go
 Clearing:
--Deletes the Image files and clears the entire program (minus the custom thumbnail time)
+- Deletes the Image files and clears the entire program (minus the custom thumbnail time)
 
 # File Explanation
 
 ## Outside Src:
--.vscode is a useless folder that I specifically need because for some reason python won't acknowlege that I have something pip specific installed without it. I don't know why it does this, I just know that it works and Im not gonna touch it
--Assets are the images used inside and outside of the program, like the convert button > and the image view icon. There is also a window icon file and a desktop icon file since I made them
--README.md is the file im typing in right now
--requirements.txt is a list of all the pip specific files needed for this project
+- .vscode is a useless folder that I specifically need because for some reason python won't acknowlege that I have something pip specific installed without it. I don't know why it does this, I just know that it works and Im not gonna touch it
+- Assets are the images used inside and outside of the program, like the convert button > and the image view icon. There is also a window icon file and a desktop icon file since I made them
+- README.md is the file im typing in right now
+- requirements.txt is a list of all the pip specific files needed for this project
 
 ## Inside Src:
--Template Files are the images drawn on for creating the thumbnail test images, there the things that are pasted on top of the imported file
--TemporaryImageStorage is where the converted files go between when you generate them and when they are either saved or cleared
--project.py where the magic happens. It's all the code
+- Template Files are the images drawn on for creating the thumbnail test images, there the things that are pasted on top of the imported file
+- TemporaryImageStorage is where the converted files go between when you generate them and when they are either saved or cleared
+- project.py where the magic happens. It's all the code
 
 # Design Considerations
 
--The button order corresponds to their brightness. Mode and Time are the darkest (since you do them first) and Save and Clear are the lightest (since you do them last)
--I wanted the interface to be greyscale so that the actual images you generate are the only thing on your screen that have color, making them pop more
+- The button order corresponds to their brightness. Mode and Time are the darkest (since you do them first) and Save and Clear are the lightest (since you do them last)
+- I wanted the interface to be greyscale so that the actual images you generate are the only thing on your screen that have color, making them pop more
 
 # Areas of Improvement
 
@@ -61,6 +61,6 @@ In terms of improvement, I can only really think of two things. For one, the act
 # Other stuff
 
 ## Youtube Link
-Youtube link go here
+https://www.youtube.com/watch?v=jBgo8D76yJA 
 ## Github Link
 https://github.com/BlueSkysAhead32/Youtube-Thumbnail-Viewer
