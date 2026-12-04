@@ -2,9 +2,10 @@
 The Unofficial Youtube Thumbnail Viewer Project is an application that takes .png files and pasting them in specific ways to help the user create better thumbnail art for Youtube videos. 
 
 ## Creating:
+
 There are two modes for how the images are formatted:
 
-Thumbnail Mode:
+### Thumbnail Mode:
 After importing your desired file into the left box and then hitting the middle convert button, 4 thumbnail images are created.
 - Youtube sidebar dark mode (YTV-V1)
 - Youtube sidebar light mode (YTV-V2)
@@ -15,7 +16,7 @@ Clicking on Image viewing button to the left of the file's name temporarily open
 
 The purpose of the mode is to see what the thumbnail looks like to the average viewer while they scroll the app, rather than how the artist sees it inside their drawing program.
 
-Comparison mode:
+### Comparison mode:
 After importing a file into each of the two boxes now on the left and again hitting the convert button, one comparison image is created.
 - Both Files are next to one another, the top box one to the left and the bottom box to the right
 
@@ -26,14 +27,15 @@ The purpose of this mode is so that you can see thumbnails or thumbnail views yo
 Clicking the top right button labelled "Mode: [the current mode you're in]" changes between the modes.
 
 ## Custom Timestamps:
-Next to the Mode button, is the Custom Timestamp button. By default, the time is 5:45. However, by clicking the button, entering your videos length into the box with ":" seperating every two numbers, and then converting has the video length in the corner of your thumbnail on every image.
+Next to the Mode button, is the Custom Timestamp button. By default, the time is 5:45. 
+However, by clicking the button, entering your videos length into the box with ":" seperating every two numbers, and then converting has the video length in the corner of your thumbnail on every image.
 Custom Timestamps do not work in comparison mode, because why would you want that? Your comparing two things, not editing them.
 
 ## Saving or Clearing:
 At the bottom, once all Image files have been generated, you have two options of what to do with the file:
-Save:
+### Save:
 - Lets you select an export folder where the Image files will go
-Clearing:
+### Clearing:
 - Deletes the Image files and clears the entire program (minus the custom thumbnail time)
 
 # File Explanation
